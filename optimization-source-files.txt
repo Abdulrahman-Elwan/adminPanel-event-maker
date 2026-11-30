@@ -1,0 +1,1648 @@
+
+
+========== src\components\modals\IconPicker.jsx ==========
+
+// src\components\modals\IconPicker.jsx
+
+import { useMemo, useState } from "react";
+import * as FaIcons from "react-icons/fa";
+import * as MdIcons from "react-icons/md";
+import * as HiIcons from "react-icons/hi";
+import * as BsIcons from "react-icons/bs";
+import * as AiIcons from "react-icons/ai";
+import * as FiIcons from "react-icons/fi";
+import * as LuIcons from "react-icons/lu";
+
+const iconLibraries = { ...FaIcons, ...MdIcons, ...HiIcons, ...BsIcons, ...AiIcons, ...FiIcons, ...LuIcons,};
+export { iconLibraries };
+export default function IconPicker({ value, onChange }) {
+
+    const [search, setSearch] = useState("");
+    const [open, setOpen] = useState(false);
+
+    const icons = useMemo(() => {
+
+        const entries = Object.entries(iconLibraries);
+
+        if (!search.trim()) {
+            return entries.slice(0, 150);
+        }
+
+        return entries
+            .filter(([name]) =>
+                name.toLowerCase().includes(search.toLowerCase())
+            )
+            .slice(0, 150);
+
+    }, [search]);
+
+    const SelectedIcon = value
+        ? iconLibraries[value]
+        : null;
+
+    return (
+        <div className="relative">
+
+            {/* Selected Icon */}
+            <button
+                type="button"
+                onClick={() => setOpen(!open)}
+                className="w-full border border-slate-300 rounded-xl px-4 py-3 flex items-center justify-between bg-white hover:bg-slate-50 transition"
+            >
+
+                <div className="flex items-center gap-3">
+
+                    {SelectedIcon ? (
+                        <SelectedIcon className="text-2xl text-slate-700" />
+                    ) : (
+                        <span className="text-slate-400">
+                            اختر أيقونة
+                        </span>
+                    )}
+
+                    {value && (
+                        <span className="text-sm text-slate-600">
+                            {value}
+                        </span>
+                    )}
+
+                </div>
+
+                <span className="text-slate-400">
+                    ▼
+                </span>
+
+            </button>
+
+
+            {/* Picker */}
+            {open && (
+
+                <div className="absolute z-50 mt-2 w-full bg-white border border-slate-200 rounded-xl shadow-xl p-4">
+
+                    {/* Search */}
+                    <input
+                        type="text"
+                        value={search}
+                        onChange={(e) => setSearch(e.target.value)}
+                        placeholder="ابحث عن أيقونة..."
+                        className="w-full border border-slate-300 rounded-xl px-4 py-3 mb-4"
+                    />
+
+
+                    {/* Icons */}
+                    <div className="grid grid-cols-6 sm:grid-cols-8 md:grid-cols-10 gap-2 max-h-64 overflow-y-auto">
+
+                        {icons.map(([name, Icon]) => (
+
+                            <button
+                                key={name}
+                                type="button"
+                                title={name}
+                                onClick={() => {
+                                    onChange(name);
+                                    setOpen(false);
+                                }}
+                                className={`flex items-center justify-center p-3 rounded-lg hover:bg-slate-100 transition
+                                    ${value === name
+                                        ? "bg-slate-200 ring-2 ring-slate-500"
+                                        : ""
+                                    }
+                                `}
+                            >
+                                <Icon className="text-xl" />
+                            </button>
+
+                        ))}
+
+                    </div>
+
+                    {icons.length === 0 && (
+                        <p className="text-center text-slate-500 py-6">
+                            لا توجد أيقونات مطابقة للبحث
+                        </p>
+                    )}
+
+                </div>
+
+            )}
+
+        </div>
+    );
+}
+
+
+========== src\components\common\pageWhyUs.jsx ==========
+
+import { useEffect, useState } from "react";
+import { HiOutlineLightBulb, HiOutlineArrowRight, HiOutlinePencilAlt, HiOutlinePlus, HiOutlineQuestionMarkCircle, } from "react-icons/hi";
+import { Link } from "react-router-dom";
+import { toast } from "sonner";
+import { iconLibraries } from "../modals/IconPicker";
+
+export default function PageWhyUs({ getData, saveData, FormComponent, breadcrumbTitle, breadcrumbLink, pageTitle, pageDescription, sectionTitle, emptyDescription, arabicFallbackTitle, englishFallbackTitle, }) {
+    const [whyUsData, setWhyUsData] = useState(null);
+    const [isEditing, setIsEditing] = useState(false);
+    const [loading, setLoading] = useState(true);
+
+    {/* Edit */ }
+    function handleEdit() {
+        setIsEditing(true);
+    }
+
+    {/* Cancel */ }
+    function handleCancel() {
+        setIsEditing(false);
+    }
+
+    {/* Saved */ }
+    function handleSaved(updatedData) {
+        setWhyUsData(updatedData);
+        setIsEditing(false);
+    }
+
+    {/* Get Icon */ }
+    function getIcon(iconName) {
+        if (!iconName) return HiOutlineQuestionMarkCircle;
+        return (iconLibraries[iconName] || HiOutlineQuestionMarkCircle);
+    }
+
+    {/* Fetch on Mount */ }
+    useEffect(() => {
+        let isMounted = true;
+
+        async function fetchWhyUs() {
+            try {
+                const data = await getData();
+
+                if (!isMounted) return;
+
+                setWhyUsData(data || null);
+            } catch (error) {
+                if (!isMounted) return;
+
+                console.error("Error loading Why Us data:", error);
+
+                toast.error(
+                    `حدث خطأ أثناء تحميل بيانات لماذا نحن: ${error.message || error}`,
+                    {
+                        position: "top-center",
+                        duration: 3000,
+                    }
+                );
+            } finally {
+                if (isMounted) {
+                    setLoading(false);
+                }
+            }
+        }
+
+        fetchWhyUs();
+
+        return () => {
+            isMounted = false;
+        };
+    }, []);
+
+    return (
+        <div className="p-4 md:p-6 space-y-6">
+            <div className="space-y-8">
+
+                {/* Header */}
+                <div className="relative overflow-hidden rounded-3xl bg-linear-to-br from-slate-500 to-slate-900 p-8 text-white">
+                    <div className="absolute top-0 left-0 w-72 h-72 bg-white/5 rounded-full blur-3xl" />
+                    <div className="absolute bottom-0 right-0 w-72 h-72 bg-white/5 rounded-full blur-3xl" />
+
+                    <div className="relative z-10">
+                        <span className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm">
+                            <HiOutlineLightBulb size={18} />
+                            Why Us
+                        </span>
+
+                        <h1 className="mt-4 text-3xl md:text-4xl font-bold">
+                            {pageTitle}
+                        </h1>
+
+                        <p className="mt-3 text-slate-300 max-w-2xl">
+                            {pageDescription}
+                        </p>
+
+                        <div className="flex items-center gap-2 text-sm text-slate-300 mt-4">
+                            <Link
+                                to={breadcrumbLink}
+                                className="hover:text-white transition text-orange-500 text-[16px]"
+                            >
+                                {breadcrumbTitle}
+                            </Link>
+
+                            <HiOutlineArrowRight />
+
+                            <span className="text-white">
+                                Why Us
+                            </span>
+                        </div>
+                    </div>
+                </div>
+
+                {/* Content */}
+                {!isEditing ?
+                    <div className="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+
+                        {/* Card Header */}
+                        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 p-6 border-b">
+                            <div>
+                                <h2 className="text-xl font-bold text-slate-900">
+                                    {sectionTitle}
+                                </h2>
+
+                                <p className="text-sm text-slate-500 mt-1">
+                                    {whyUsData
+                                        ? "معاينة المحتوى والمميزات الحالية"
+                                        : emptyDescription}
+                                </p>
+                            </div>
+
+                            <button
+                                type="button"
+                                onClick={handleEdit}
+                                disabled={loading}
+                                className="cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl bg-linear-to-br from-slate-500 to-slate-950 text-white px-6 py-3 text-sm font-semibold hover:opacity-90 transition-all duration-500 disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                {whyUsData
+                                    ? <HiOutlinePencilAlt size={19} />
+                                    : <HiOutlinePlus size={19} />}
+
+                                {loading
+                                    ? "جاري التحميل..."
+                                    : whyUsData
+                                        ? "تعديل لماذا نحن"
+                                        : "إضافة لماذا نحن"}
+                            </button>
+                        </div>
+
+                        {/* Loading */}
+                        {loading ?
+                            <div className="p-12 text-center">
+                                <div className="mx-auto w-10 h-10 rounded-full border-4 border-slate-200 border-t-slate-700 animate-spin" />
+                            </div>
+                            : whyUsData ?
+                                <div className="p-6 md:p-8 space-y-8">
+
+                                    {/* Arabic Preview */}
+                                    <div
+                                        dir="rtl"
+                                        className="relative overflow-hidden rounded-2xl bg-[#f8fafc] border border-slate-100"
+                                    >
+                                        <div className="px-8 py-10 md:px-12 md:py-12">
+
+                                            <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
+                                                Arabic Preview
+                                            </span>
+
+                                            <div className="mt-4 max-w-3xl">
+                                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
+                                                    {whyUsData.title?.ar || arabicFallbackTitle}
+                                                </h3>
+
+                                                <p className="mt-4 text-sm md:text-base leading-7 text-slate-500">
+                                                    {whyUsData.description?.ar || "الوصف العربي للقسم"}
+                                                </p>
+                                            </div>
+
+                                            {/* Features */}
+                                            <div className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3">
+                                                {(whyUsData.features || []).map((feature, index) => {
+                                                    const Icon = getIcon(feature.icon);
+
+                                                    return (
+                                                        <div
+                                                            key={index}
+                                                            className={`flex min-h-42.5 flex-col items-center justify-center px-6 py-8 text-center border-slate-200 ${index < 3 ? "md:border-b" : ""} ${index % 3 !== 2 ? "md:border-l" : ""}`}
+                                                        >
+                                                            {/* Icon */}
+                                                            <div className="flex h-12 w-12 items-center justify-center text-slate-700">
+                                                                <Icon size={28} strokeWidth={1.8} />
+                                                            </div>
+
+                                                            {/* Title */}
+                                                            <h4 className="mt-4 text-base font-bold text-slate-900">
+                                                                {feature.title?.ar || "عنوان الميزة"}
+                                                            </h4>
+
+                                                            {/* Description */}
+                                                            <p className="mt-2 max-w-[220px] text-xs leading-5 text-slate-400">
+                                                                {feature.description?.ar || "وصف الميزة"}
+                                                            </p>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    {/* English Preview */}
+                                    <div
+                                        dir="ltr"
+                                        className="relative overflow-hidden rounded-2xl bg-[#f8fafc] border border-slate-100"
+                                    >
+                                        <div className="px-8 py-10 md:px-12 md:py-12">
+
+                                            <span className="text-xs font-bold uppercase tracking-[0.2em] text-slate-400">
+                                                English Preview
+                                            </span>
+
+                                            <div className="mt-4 max-w-3xl">
+                                                <h3 className="text-2xl md:text-3xl font-bold tracking-tight text-slate-900">
+                                                    {whyUsData.title?.en || englishFallbackTitle}
+                                                </h3>
+
+                                                <p className="mt-4 text-sm md:text-base leading-7 text-slate-500">
+                                                    {whyUsData.description?.en || "English description"}
+                                                </p>
+                                            </div>
+
+                                            {/* Features */}
+                                            <div className="mt-10 grid grid-cols-1 md:grid-cols-3">
+                                                {(whyUsData.features || []).slice(0, 6).map((feature, index) => {
+                                                    const Icon = getIcon(feature.icon);
+
+                                                    return (
+                                                        <div
+                                                            key={index}
+                                                            className={`flex min-h-24.5 flex-col items-center justify-center px-6 py-8 text-center border-slate-200 ${index < 3 ? "md:border-b" : ""} ${index % 3 !== 2 ? "md:border-r" : ""}`}
+                                                        >
+                                                            {/* Icon */}
+                                                            <div className="flex h-10 w-10 items-center justify-center text-[#252b67]">
+                                                                <Icon size={25} />
+                                                            </div>
+
+                                                            {/* Title */}
+                                                            <h4 className="mt-3 text-base font-bold text-[#252b67]">
+                                                                {feature.title?.en || "Feature Title"}
+                                                            </h4>
+
+                                                            {/* Description */}
+                                                            <p className="mt-1 max-w-[190px] text-xs leading-5 text-slate-400">
+                                                                {feature.description?.en || "Feature description"}
+                                                            </p>
+                                                        </div>
+                                                    );
+                                                })}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                :
+                                /* Empty State */
+                                <div className="p-12 text-center">
+                                    <HiOutlineLightBulb size={55} className="mx-auto text-slate-300" />
+
+                                    <h3 className="mt-4 font-bold text-slate-700">
+                                        لا توجد بيانات
+                                    </h3>
+
+                                    <p className="mt-2 text-sm text-slate-400">
+                                        {emptyDescription}
+                                    </p>
+                                </div>
+                        }
+                    </div>
+                    :
+                    /* Form */
+                    <FormComponent
+                        initialData={whyUsData}
+                        onCancel={handleCancel}
+                        onSaved={handleSaved}
+                        saveData={saveData}
+                    />
+                }
+            </div>
+        </div>
+    );
+}
+
+
+========== src\components\Exhibitions\componentsForm\AboutCardsSection.jsx ==========
+
+import { Controller, useFieldArray } from "react-hook-form";
+import { aboutCardSchema } from '../../../schema/exhibition.schema';
+import IconPicker from '../../modals/IconPicker';
+
+export default function AboutCardsSection({ control, register, errors }) {
+
+    const { fields: aboutCardFields, append: addAboutCard, remove: removeAboutCard } = useFieldArray({
+        control,
+        name: "about_section.cards",
+    });
+
+    return (
+        <div className="bg-white rounded-2xl border border-slate-200 p-6">
+
+            <h2 className="font-bold text-xl mb-2">
+                عن المعرض
+            </h2>
+
+            <div className="flex justify-between items-center mb-4">
+
+                <h3 className="font-semibold">
+                    البطاقات
+                </h3>
+
+                <button type="button" onClick={() => addAboutCard(structuredClone(aboutCardSchema))} className="bg-linear-to-br from-slate-500 to-slate-900 text-white px-4 py-2 rounded-xl cursor-pointer">
+                    + إضافة بطاقة
+                </button>
+
+            </div>
+
+            {aboutCardFields.map((field, index) => (
+                <div key={field.id} className="border rounded-xl p-5 mb-4">
+                    <div className="flex flex-col w-full items-center gap-4">
+
+                        {/* Icon */}
+                        <div className="w-full">
+
+                            <label className="block mb-2 font-medium">
+                                أيقونة البطاقة
+                            </label>
+
+                            <Controller
+                                name={`about_section.cards.${index}.icon`}
+                                control={control}
+                                render={({ field }) => (
+                                    <IconPicker
+                                        value={field.value}
+                                        onChange={field.onChange}
+                                    />
+                                )}
+                            />
+
+                            {errors.about_section?.cards?.[index]?.icon && (
+                                <p className="text-red-600 text-sm mt-1">
+                                    {errors.about_section.cards[index].icon.message}
+                                </p>
+                            )}
+
+                        </div>
+
+
+                        {/* Titles */}
+                        <div className="w-full flex flex-col md:flex-row gap-4">
+
+                            {/* Arabic Title */}
+                            <div className="w-full md:w-1/2">
+
+                                <label className="block mb-2 font-medium">
+                                    عنوان البطاقة بالعربي
+                                </label>
+
+                                <input
+                                    {...register(
+                                        `about_section.cards.${index}.title.ar`
+                                    )}
+                                    placeholder="نبذة عن المعرض"
+                                    className="w-full border rounded-xl px-4 py-3"
+                                />
+
+                                {errors.about_section?.cards?.[index]?.title?.ar && (
+                                    <p className="text-red-600 text-sm mt-1">
+                                        {errors.about_section.cards[index].title.ar.message}
+                                    </p>
+                                )}
+
+                            </div>
+
+
+                            {/* English Title */}
+                            <div className="w-full md:w-1/2">
+
+                                <label className="block mb-2 font-medium">
+                                    عنوان البطاقة بالإنجليزية
+                                </label>
+
+                                <input
+                                    {...register(
+                                        `about_section.cards.${index}.title.en`
+                                    )}
+                                    placeholder="About the Exhibition"
+                                    dir="ltr"
+                                    className="w-full border rounded-xl px-4 py-3"
+                                />
+
+                                {errors.about_section?.cards?.[index]?.title?.en && (
+                                    <p className="text-red-600 text-sm mt-1">
+                                        {errors.about_section.cards[index].title.en.message}
+                                    </p>
+                                )}
+
+                            </div>
+
+                        </div>
+
+
+                        {/* Descriptions */}
+                        <div className="w-full flex flex-col md:flex-row gap-4">
+
+                            {/* Arabic Description */}
+                            <div className="w-full md:w-1/2">
+
+                                <label className="block mb-2 font-medium">
+                                    وصف البطاقة بالعربي
+                                </label>
+
+                                <textarea
+                                    {...register(
+                                        `about_section.cards.${index}.description.ar`
+                                    )}
+                                    rows={4}
+                                    placeholder="اكتب وصف البطاقة بالعربي..."
+                                    className="w-full border rounded-xl px-4 py-3 resize-none"
+                                />
+
+                                {errors.about_section?.cards?.[index]?.description?.ar && (
+                                    <p className="text-red-600 text-sm mt-1">
+                                        {errors.about_section.cards[index].description.ar.message}
+                                    </p>
+                                )}
+
+                            </div>
+
+
+                            {/* English Description */}
+                            <div className="w-full md:w-1/2">
+
+                                <label className="block mb-2 font-medium">
+                                    وصف البطاقة بالإنجليزية
+                                </label>
+
+                                <textarea
+                                    {...register(
+                                        `about_section.cards.${index}.description.en`
+                                    )}
+                                    rows={4}
+                                    placeholder="Write the card description..."
+                                    dir="ltr"
+                                    className="w-full border rounded-xl px-4 py-3 resize-none"
+                                />
+
+                                {errors.about_section?.cards?.[index]?.description?.en && (
+                                    <p className="text-red-600 text-sm mt-1">
+                                        {errors.about_section.cards[index].description.en.message}
+                                    </p>
+                                )}
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <button type="button" onClick={() => removeAboutCard(index)} className="mt-4 text-red-600 bg-red-100 px-4 py-2 rounded-full cursor-pointer hover:bg-red-200 hover:text-red-800 transition-colors duration-500">
+                        حذف البطاقة
+                    </button>
+
+                </div>
+
+            ))}
+
+        </div>
+    )
+}
+
+
+========== src\components\forms\FormCommon\WhyUsForm.jsx ==========
+
+import { useState } from "react";
+import { useForm, useFieldArray } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { HiOutlinePlus, HiOutlineTrash, HiOutlineSave, HiOutlineX, } from "react-icons/hi";
+import { toast } from "sonner";
+import IconPicker from "../../modals/IconPicker";
+import { whyUsSchema } from "../../../schema/About/whyUs.schema";
+
+export default function WhyUsForm({ initialData = null, onCancel, onSaved, saveData }) {
+    const [isSaving, setIsSaving] = useState(false);
+
+    {/* Form */ }
+    const { register, control, setValue, watch, handleSubmit, formState: { errors, isSubmitting, },} = useForm({
+        defaultValues: initialData || {
+            title: {
+                ar: "",
+                en: "",
+            },
+            description: {
+                ar: "",
+                en: "",
+            },
+            features: [
+                {
+                    icon: "",
+                    title: {
+                        ar: "",
+                        en: "",
+                    },
+                    description: {
+                        ar: "",
+                        en: "",
+                    },
+                },
+            ],
+        },
+        resolver: zodResolver(whyUsSchema),
+    });
+
+    {/* Features Field Array */ }
+    const { fields, append, remove, } = useFieldArray({
+        control,
+        name: "features",
+    });
+
+    {/* Submit */ }
+    async function onSubmit(values) {
+        if (isSaving) return;
+
+        setIsSaving(true);
+
+        try {
+            const result = await saveData(values);
+
+            toast.success("تم حفظ بيانات لماذا نحن بنجاح", { position: "top-center", duration: 3000, });
+
+            onSaved?.(result);
+        } catch (error) {
+            toast.error(`حدث خطأ أثناء حفظ بيانات لماذا نحن : ${error}`, { position: "top-center", duration: 3000, });
+        } finally {
+            setIsSaving(false);
+        }
+    }
+
+    {/* Add Feature */ }
+    function handleAddFeature() {
+        if (isSaving) return;
+
+        append({
+            icon: "",
+            title: {
+                ar: "",
+                en: "",
+            },
+            description: {
+                ar: "",
+                en: "",
+            },
+        });
+    }
+
+    {/* Remove Feature */ }
+    function handleRemoveFeature(index) {
+        if (isSaving) return;
+
+        remove(index);
+    }
+
+    return (
+        <form
+            onSubmit={handleSubmit(onSubmit)}
+            className="space-y-8 bg-white rounded-3xl border border-slate-200 p-6 md:p-8"
+        >
+
+            {/* Section Title */}
+            <div className="space-y-4">
+                <h2 className="text-xl font-bold">
+                    عنوان القسم
+                </h2>
+
+                <div className="grid md:grid-cols-2 gap-4">
+
+                    {/* Arabic Title */}
+                    <div className="space-y-2">
+                        <input
+                            {...register("title.ar")}
+                            placeholder="العنوان بالعربية"
+                            disabled={isSaving}
+                            className={`w-full rounded-xl px-4 py-3 border outline-none transition disabled:bg-slate-100 disabled:cursor-not-allowed ${errors.title?.ar
+                                ? "border-red-500 focus:ring-2 focus:ring-red-100"
+                                : "border-slate-200 focus:border-slate-400"
+                                }`}
+                        />
+
+                        {errors.title?.ar &&
+                            <p className="text-sm text-red-500">
+                                {errors.title.ar.message}
+                            </p>
+                        }
+                    </div>
+
+                    {/* English Title */}
+                    <div className="space-y-2">
+                        <input
+                            {...register("title.en")}
+                            placeholder="Title English"
+                            disabled={isSaving}
+                            className={`w-full rounded-xl px-4 py-3 border outline-none transition disabled:bg-slate-100 disabled:cursor-not-allowed ${errors.title?.en
+                                ? "border-red-500 focus:ring-2 focus:ring-red-100"
+                                : "border-slate-200 focus:border-slate-400"
+                                }`}
+                        />
+
+                        {errors.title?.en &&
+                            <p className="text-sm text-red-500">
+                                {errors.title.en.message}
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            {/* Section Description */}
+            <div className="space-y-4">
+                <h2 className="text-xl font-bold">
+                    وصف القسم
+                </h2>
+
+                <div className="grid md:grid-cols-2 gap-4">
+
+                    {/* Arabic Description */}
+                    <div className="space-y-2">
+                        <textarea
+                            {...register("description.ar")}
+                            placeholder="الوصف بالعربية"
+                            rows={5}
+                            disabled={isSaving}
+                            className={`w-full rounded-xl px-4 py-3 border outline-none transition resize-none disabled:bg-slate-100 disabled:cursor-not-allowed ${errors.description?.ar
+                                ? "border-red-500 focus:ring-2 focus:ring-red-100"
+                                : "border-slate-200 focus:border-slate-400"
+                                }`}
+                        />
+
+                        {errors.description?.ar &&
+                            <p className="text-sm text-red-500">
+                                {errors.description.ar.message}
+                            </p>
+                        }
+                    </div>
+
+                    {/* English Description */}
+                    <div className="space-y-2">
+                        <textarea
+                            {...register("description.en")}
+                            placeholder="Description English"
+                            rows={5}
+                            disabled={isSaving}
+                            className={`w-full rounded-xl px-4 py-3 border outline-none transition resize-none disabled:bg-slate-100 disabled:cursor-not-allowed ${errors.description?.en
+                                ? "border-red-500 focus:ring-2 focus:ring-red-100"
+                                : "border-slate-200 focus:border-slate-400"
+                                }`}
+                        />
+
+                        {errors.description?.en &&
+                            <p className="text-sm text-red-500">
+                                {errors.description.en.message}
+                            </p>
+                        }
+                    </div>
+                </div>
+            </div>
+
+            {/* Features */}
+            <div className="space-y-5">
+
+                {/* Features Header */}
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h2 className="text-xl font-bold">
+                            مميزات إيفنت ميكر
+                        </h2>
+
+                        {errors.features?.message &&
+                            <p className="text-sm text-red-500 mt-1">
+                                {errors.features.message}
+                            </p>
+                        }
+                    </div>
+
+                    <button
+                        type="button"
+                        onClick={handleAddFeature}
+                        disabled={isSaving}
+                        className="cursor-pointer inline-flex items-center justify-center gap-2 bg-slate-800 hover:bg-slate-950 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-500 ease-in-out text-white px-4 py-2 rounded-xl"
+                    >
+                        <HiOutlinePlus />
+                        إضافة ميزة
+                    </button>
+                </div>
+
+                {/* Feature Items */}
+                {fields.map((field, index) => (
+                    <div
+                        key={field.id}
+                        className="border border-slate-200 rounded-2xl p-5 space-y-6"
+                    >
+
+                        {/* Feature Header */}
+                        <div className="flex items-center justify-between">
+                            <h3 className="font-semibold text-slate-800">
+                                الميزة #{index + 1}
+                            </h3>
+
+                            {fields.length > 1 && (
+                                <button
+                                    type="button"
+                                    onClick={() => handleRemoveFeature(index)}
+                                    disabled={isSaving}
+                                    className="text-red-500 font-bold cursor-pointer bg-red-100 p-2 rounded-full hover:text-red-700 hover:bg-red-200 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-500"
+                                >
+                                    <HiOutlineTrash size={20} />
+                                </button>
+                            )}
+                        </div>
+
+                        {/* Icon */}
+                        <div className="space-y-2">
+                            <label className="block text-sm font-semibold text-slate-700">
+                                أيقونة الميزة
+                            </label>
+
+                            <IconPicker
+                                value={watch(`features.${index}.icon`) || ""}
+                                onChange={(iconName) => {
+                                    if (isSaving) return;
+
+                                    setValue(
+                                        `features.${index}.icon`,
+                                        iconName,
+                                        {
+                                            shouldValidate: true,
+                                            shouldDirty: true,
+                                        }
+                                    );
+                                }}
+                            />
+
+                            {errors.features?.[index]?.icon &&
+                                <p className="text-sm text-red-500">
+                                    {errors.features[index].icon.message}
+                                </p>
+                            }
+                        </div>
+
+                        {/* Titles */}
+                        <div className="grid md:grid-cols-2 gap-4">
+
+                            {/* Arabic Title */}
+                            <div className="space-y-2">
+                                <input
+                                    {...register(`features.${index}.title.ar`)}
+                                    placeholder="عنوان الميزة بالعربية"
+                                    disabled={isSaving}
+                                    className={`w-full border rounded-xl px-4 py-3 outline-none transition disabled:bg-slate-100 disabled:cursor-not-allowed ${errors.features?.[index]?.title?.ar
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-100"
+                                        : "border-slate-200 focus:border-slate-400"
+                                        }`}
+                                />
+
+                                {errors.features?.[index]?.title?.ar &&
+                                    <p className="text-sm text-red-500">
+                                        {errors.features[index].title.ar.message}
+                                    </p>
+                                }
+                            </div>
+
+                            {/* English Title */}
+                            <div className="space-y-2">
+                                <input
+                                    {...register(`features.${index}.title.en`)}
+                                    placeholder="Feature Title English"
+                                    disabled={isSaving}
+                                    className={`w-full border rounded-xl px-4 py-3 outline-none transition disabled:bg-slate-100 disabled:cursor-not-allowed ${errors.features?.[index]?.title?.en
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-100"
+                                        : "border-slate-200 focus:border-slate-400"
+                                        }`}
+                                />
+
+                                {errors.features?.[index]?.title?.en &&
+                                    <p className="text-sm text-red-500">
+                                        {errors.features[index].title.en.message}
+                                    </p>
+                                }
+                            </div>
+                        </div>
+
+                        {/* Descriptions */}
+                        <div className="grid md:grid-cols-2 gap-4">
+
+                            {/* Arabic Description */}
+                            <div className="space-y-2">
+                                <textarea
+                                    {...register(`features.${index}.description.ar`)}
+                                    placeholder="وصف الميزة بالعربية"
+                                    rows={4}
+                                    disabled={isSaving}
+                                    className={`w-full border rounded-xl px-4 py-3 outline-none transition resize-none disabled:bg-slate-100 disabled:cursor-not-allowed ${errors.features?.[index]?.description?.ar
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-100"
+                                        : "border-slate-200 focus:border-slate-400"
+                                        }`}
+                                />
+
+                                {errors.features?.[index]?.description?.ar &&
+                                    <p className="text-sm text-red-500">
+                                        {errors.features[index].description.ar.message}
+                                    </p>
+                                }
+                            </div>
+
+                            {/* English Description */}
+                            <div className="space-y-2">
+                                <textarea
+                                    {...register(`features.${index}.description.en`)}
+                                    placeholder="Feature Description English"
+                                    rows={4}
+                                    disabled={isSaving}
+                                    className={`w-full border rounded-xl px-4 py-3 outline-none transition resize-none disabled:bg-slate-100 disabled:cursor-not-allowed ${errors.features?.[index]?.description?.en
+                                        ? "border-red-500 focus:ring-2 focus:ring-red-100"
+                                        : "border-slate-200 focus:border-slate-400"
+                                        }`}
+                                />
+
+                                {errors.features?.[index]?.description?.en &&
+                                    <p className="text-sm text-red-500">
+                                        {errors.features[index].description.en.message}
+                                    </p>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                ))}
+            </div>
+
+            {/* Actions */}
+            <div className="flex flex-wrap gap-3 pt-4 border-t">
+
+                {/* Save */}
+                <button
+                    type="submit"
+                    disabled={isSubmitting || isSaving}
+                    className="cursor-pointer inline-flex items-center gap-2 bg-slate-800 hover:bg-slate-950 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-500 ease-in-out text-white px-6 py-3 rounded-xl"
+                >
+                    <HiOutlineSave />
+                    {isSubmitting || isSaving
+                        ? "جاري الحفظ..."
+                        : "حفظ البيانات"}
+                </button>
+
+                {/* Cancel */}
+                <button
+                    type="button"
+                    onClick={onCancel}
+                    disabled={isSubmitting || isSaving}
+                    className="cursor-pointer inline-flex items-center gap-2 border border-slate-100 bg-slate-100 hover:bg-slate-800 hover:text-slate-100 disabled:opacity-50 disabled:cursor-not-allowed transition-colors duration-500 ease-in-out px-6 py-3 rounded-xl"
+                >
+                    <HiOutlineX />
+                    إلغاء
+                </button>
+            </div>
+        </form>
+    );
+}
+
+
+========== src\components\Contacts\ContactsExport.jsx ==========
+
+
+import { useState } from "react";
+import { HiOutlineDownload, HiOutlineChevronDown } from "react-icons/hi";
+import * as XLSX from "xlsx";
+import { toast } from "sonner";
+
+function formatDate(value) {
+    if (!value) return "";
+
+    const date = typeof value?.toDate === "function"
+        ? value.toDate()
+        : new Date(value);
+
+    if (Number.isNaN(date.getTime())) return "";
+
+    return date.toLocaleString("en-GB");
+}
+
+function getExportRows(contacts) {
+    return contacts.map((contact) => {
+        const data = contact.contactType === "registration"
+            ? contact.data || {}
+            : contact;
+
+        return {
+            "Request ID": contact.id,
+            "Name": data.name || "",
+            "Email": data.email || "",
+            "Phone": data.phone || "",
+
+            "Request Type": contact.contactType === "general"
+                ? "General Contact"
+                : contact.registrationType === "visitor"
+                    ? "Visitor Registration"
+                    : contact.registrationType === "exhibitor"
+                        ? "Exhibitor Registration"
+                        : "Exhibition Registration",
+
+            "Exhibition": contact.exhibitionTitle || "",
+            "Status": contact.status || "",
+            "Email Verified": contact.contactType === "registration"
+                ? contact.emailVerified ? "Yes" : "No"
+                : "",
+
+            "Brand Name": data.brandName || "",
+            "Message / Inquiries": data.message || data.inquiries || "",
+            "Locale": contact.locale || "",
+            "Submitted At": formatDate(contact.submittedAt),
+
+            "Additional Data": Object.entries(data)
+                .filter(([key]) => ![
+                    "name",
+                    "email",
+                    "phone",
+                    "message",
+                    "inquiries",
+                ].includes(key))
+                .map(([key, value]) => {
+                    const formattedValue =
+                        typeof value === "object" && value !== null
+                            ? JSON.stringify(value)
+                            : String(value ?? "");
+
+                    return `${key}: ${formattedValue}`;
+                })
+                .join(" | "),
+        };
+    });
+}
+
+export default function ContactsExport({
+    allContacts,
+    filteredContacts,
+}) {
+    const [open, setOpen] = useState(false);
+
+    const exportExcel = (contacts, fileName) => {
+        if (!contacts.length) {
+            toast.error("لا توجد بيانات لتصديرها");
+            setOpen(false);
+            return;
+        }
+
+        try {
+            const rows = getExportRows(contacts);
+
+            const worksheet = XLSX.utils.json_to_sheet(rows);
+
+            worksheet["!cols"] = [
+                { wch: 24 },
+                { wch: 24 },
+                { wch: 32 },
+                { wch: 20 },
+                { wch: 25 },
+                { wch: 28 },
+                { wch: 24 },
+                { wch: 16 },
+                { wch: 24 },
+                { wch: 45 },
+                { wch: 12 },
+                { wch: 22 },
+                { wch: 55 },
+            ];
+
+            const workbook = XLSX.utils.book_new();
+
+            XLSX.utils.book_append_sheet(
+                workbook,
+                worksheet,
+                "Contacts"
+            );
+
+            XLSX.writeFile(
+                workbook,
+                `${fileName}-${new Date().toISOString().slice(0, 10)}.xlsx`
+            );
+
+            toast.success(`تم تصدير ${contacts.length} سجل بنجاح`);
+        } catch (error) {
+            console.error("Excel export error:", error);
+            toast.error("حدث خطأ أثناء تصدير ملف Excel");
+        }
+
+        setOpen(false);
+    };
+
+    return (
+        <div className="relative">
+            <button
+                type="button"
+                onClick={() => setOpen((previous) => !previous)}
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-green-600 px-4 py-3 text-sm font-bold text-white transition hover:bg-green-700"
+            >
+                <HiOutlineDownload size={19} />
+                تصدير Excel
+                <HiOutlineChevronDown size={16} />
+            </button>
+
+            {open && (
+                <>
+                    <button
+                        type="button"
+                        aria-label="إغلاق القائمة"
+                        className="fixed inset-0 z-10 cursor-default"
+                        onClick={() => setOpen(false)}
+                    />
+
+                    <div className="absolute left-0 top-full z-20 mt-2 w-64 overflow-hidden rounded-2xl border border-slate-200 bg-white p-2 shadow-xl">
+                        <button
+                            type="button"
+                            onClick={() =>
+                                exportExcel(allContacts, "all-contacts")
+                            }
+                            className="w-full rounded-xl px-4 py-3 text-right text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                        >
+                            تصدير جميع الاتصالات
+                            <span className="mt-1 block text-xs font-normal text-slate-400">
+                                {allContacts.length} سجل
+                            </span>
+                        </button>
+
+                        <button
+                            type="button"
+                            onClick={() =>
+                                exportExcel(filteredContacts, "filtered-contacts")
+                            }
+                            className="w-full rounded-xl px-4 py-3 text-right text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
+                        >
+                            تصدير النتائج المفلترة
+                            <span className="mt-1 block text-xs font-normal text-slate-400">
+                                {filteredContacts.length} سجل
+                            </span>
+                        </button>
+                    </div>
+                </>
+            )}
+        </div>
+    );
+}
+
+
+========== src\pages\Contacts.jsx ==========
+
+
+import { useMemo, useState } from "react";
+
+import {
+    HiOutlineMail,
+    HiOutlineUsers,
+    HiOutlineUserGroup,
+    HiOutlineBriefcase,
+    HiOutlineRefresh,
+    HiOutlineClock,
+    HiOutlineCheckCircle,
+    HiOutlineArchive,
+} from "react-icons/hi";
+
+import { useContacts } from "../context/Contacts/ContactsContext";
+
+import ContactsFilters from "../components/Contacts/ContactsFilters";
+import ContactsTable from "../components/tables/ContactsTable";
+import ContactDetails from "../components/Contacts/ContactDetails";
+import ContactsExport from "../components/Contacts/ContactsExport";
+
+const INITIAL_FILTERS = {
+    contactType: "all",
+    registrationType: "all",
+    exhibitionId: "all",
+    managementStatus: "all",
+    search: "",
+    dateFrom: "",
+    dateTo: "",
+};
+
+const CONTACT_STATUSES = {
+    new: {
+        label: "جديد",
+        color: "bg-blue-50 text-blue-700 border-blue-200",
+    },
+    in_progress: {
+        label: "قيد المتابعة",
+        color: "bg-amber-50 text-amber-700 border-amber-200",
+    },
+    contacted: {
+        label: "تم التواصل",
+        color: "bg-purple-50 text-purple-700 border-purple-200",
+    },
+    completed: {
+        label: "مكتمل",
+        color: "bg-emerald-50 text-emerald-700 border-emerald-200",
+    },
+    archived: {
+        label: "مؤرشف",
+        color: "bg-slate-100 text-slate-600 border-slate-200",
+    },
+};
+
+const VIEW_TABS = [
+    { value: "active", label: "الطلبات النشطة" },
+    { value: "completed", label: "المكتملة" },
+    { value: "archived", label: "الأرشيف" },
+    { value: "all", label: "كل الطلبات" },
+];
+
+function getDateValue(value) {
+    if (!value) return 0;
+
+    const date = typeof value?.toDate === "function"
+        ? value.toDate()
+        : new Date(value);
+
+    return Number.isNaN(date.getTime()) ? 0 : date.getTime();
+}
+
+function getManagementStatus(contact) {
+    return contact.managementStatus || "new";
+}
+
+function StatCard({ title, value, icon: Icon, gradient }) {
+    return (
+        <div className="rounded-3xl border border-slate-200 bg-white p-5 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl">
+            <div className="flex items-center justify-between gap-3">
+                <div>
+                    <p className="text-sm font-medium text-slate-500">
+                        {title}
+                    </p>
+
+                    <p className="mt-3 text-3xl font-bold text-slate-900">
+                        {value}
+                    </p>
+                </div>
+
+                <div className={`flex size-14 items-center justify-center rounded-2xl bg-gradient-to-br ${gradient} text-white shadow-lg`}>
+                    <Icon size={27} />
+                </div>
+            </div>
+        </div>
+    );
+}
+
+function StatusBadge({ status }) {
+    const config = CONTACT_STATUSES[status] || CONTACT_STATUSES.new;
+
+    return (
+        <span className={`inline-flex items-center rounded-full border px-3 py-1 text-xs font-bold ${config.color}`}>
+            {config.label}
+        </span>
+    );
+}
+
+export default function Contacts() {
+
+    const {
+        contacts,
+        exhibitions,
+        statistics,
+        managementStatistics,
+        loading,
+        error,
+        refreshContacts,
+        updateContactStatus,
+        updateMultipleContactsStatus,
+        deleteContact,
+        deleteMultipleContacts,
+    } = useContacts();
+
+    const [filters, setFilters] = useState(INITIAL_FILTERS);
+    const [selectedContact, setSelectedContact] = useState(null);
+    const [activeView, setActiveView] = useState("active");
+
+    const viewContacts = useMemo(() => {
+        return contacts.filter((contact) => {
+            const status = getManagementStatus(contact);
+
+            if (activeView === "active") {
+                return ["new", "in_progress", "contacted"].includes(status);
+            }
+
+            if (activeView === "completed") {
+                return status === "completed";
+            }
+
+            if (activeView === "archived") {
+                return status === "archived";
+            }
+
+            return true;
+        });
+    }, [contacts, activeView]);
+
+    const filteredContacts = useMemo(() => {
+        const search = filters.search.trim().toLowerCase();
+
+        const fromDate = filters.dateFrom
+            ? new Date(`${filters.dateFrom}T00:00:00`).getTime()
+            : null;
+
+        const toDate = filters.dateTo
+            ? new Date(`${filters.dateTo}T23:59:59.999`).getTime()
+            : null;
+
+        return viewContacts.filter((contact) => {
+            if (
+                filters.contactType !== "all" &&
+                contact.contactType !== filters.contactType
+            ) {
+                return false;
+            }
+
+            if (
+                filters.registrationType !== "all" &&
+                (
+                    contact.contactType !== "registration" ||
+                    contact.registrationType !== filters.registrationType
+                )
+            ) {
+                return false;
+            }
+
+            if (
+                filters.exhibitionId !== "all" &&
+                (
+                    contact.contactType !== "registration" ||
+                    contact.exhibitionId !== filters.exhibitionId
+                )
+            ) {
+                return false;
+            }
+
+            if (
+                filters.managementStatus !== "all" &&
+                getManagementStatus(contact) !== filters.managementStatus
+            ) {
+                return false;
+            }
+
+            if (search) {
+                const searchableText = [
+                    contact.name,
+                    contact.email,
+                    contact.phone,
+                ]
+                    .join(" ")
+                    .toLowerCase();
+
+                if (!searchableText.includes(search)) {
+                    return false;
+                }
+            }
+
+            const submittedAt = getDateValue(contact.submittedAt);
+
+            if (fromDate && submittedAt < fromDate) {
+                return false;
+            }
+
+            if (toDate && submittedAt > toDate) {
+                return false;
+            }
+
+            return true;
+        });
+    }, [viewContacts, filters]);
+
+    const handleViewChange = (view) => {
+        setActiveView(view);
+
+        // إعادة فلتر الحالة للوضع الافتراضي عند تغيير التبويب
+        setFilters((current) => ({
+            ...current,
+            managementStatus: "all",
+        }));
+    };
+
+    return (
+        <div className="space-y-6 p-4 md:p-6">
+            <div className="space-y-8">
+
+                {/* Header */}
+                <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-500 to-slate-900 p-6 text-white md:p-8">
+                    <div className="absolute left-0 top-0 size-72 rounded-full bg-white/5 blur-3xl" />
+                    <div className="absolute bottom-0 right-0 size-72 rounded-full bg-white/5 blur-3xl" />
+
+                    <div className="relative z-10 flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+                        <div>
+                            <span className="inline-flex items-center rounded-full bg-white/10 px-4 py-2 text-sm">
+                                إدارة الاتصالات
+                            </span>
+
+                            <h1 className="mt-4 text-2xl font-bold md:text-4xl">
+                                مركز الاتصالات والحجوزات
+                            </h1>
+
+                            <p className="mt-3 max-w-2xl text-sm leading-7 text-slate-300 md:text-base">
+                                إدارة رسائل العملاء وتسجيلات الزوار والعارضين
+                                ومتابعة جميع الطلبات من مكان واحد.
+                            </p>
+                        </div>
+
+                        <button
+                            type="button"
+                            onClick={refreshContacts}
+                            disabled={loading}
+                            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-white px-5 py-3 font-bold text-slate-900 transition-all duration-300 hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 md:px-6 md:py-4"
+                        >
+                            <HiOutlineRefresh
+                                size={21}
+                                className={loading ? "animate-spin" : ""}
+                            />
+                            تحديث البيانات
+                        </button>
+                    </div>
+                </div>
+
+                {/* Main Statistics */}
+                <section>
+                    <div className="mb-4">
+                        <h2 className="text-xl font-bold text-slate-900">
+                            ملخص الاتصالات
+                        </h2>
+
+                        <p className="mt-1 text-sm text-slate-500">
+                            نظرة عامة على جميع الرسائل والحجوزات الواردة
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-4">
+                        <StatCard
+                            title="إجمالي الاتصالات"
+                            value={loading ? "..." : statistics.total}
+                            icon={HiOutlineMail}
+                            gradient="from-slate-500 to-slate-950"
+                        />
+
+                        <StatCard
+                            title="الاتصالات العامة"
+                            value={loading ? "..." : statistics.general}
+                            icon={HiOutlineUsers}
+                            gradient="from-blue-500 to-blue-950"
+                        />
+
+                        <StatCard
+                            title="حجوزات الزوار"
+                            value={loading ? "..." : statistics.visitors}
+                            icon={HiOutlineUserGroup}
+                            gradient="from-purple-500 to-purple-950"
+                        />
+
+                        <StatCard
+                            title="حجوزات العارضين"
+                            value={loading ? "..." : statistics.exhibitors}
+                            icon={HiOutlineBriefcase}
+                            gradient="from-orange-500 to-orange-950"
+                        />
+                    </div>
+                </section>
+
+                {/* Management Statistics */}
+                <section>
+                    <div className="mb-4">
+                        <h2 className="text-xl font-bold text-slate-900">
+                            حالات المتابعة
+                        </h2>
+
+                        <p className="mt-1 text-sm text-slate-500">
+                            توزيع الطلبات حسب مرحلة التعامل معها
+                        </p>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4 lg:grid-cols-5">
+                        <StatCard
+                            title="جديد"
+                            value={loading ? "..." : managementStatistics.new}
+                            icon={HiOutlineMail}
+                            gradient="from-blue-500 to-blue-700"
+                        />
+
+                        <StatCard
+                            title="قيد المتابعة"
+                            value={loading ? "..." : managementStatistics.in_progress}
+                            icon={HiOutlineClock}
+                            gradient="from-amber-500 to-amber-700"
+                        />
+
+                        <StatCard
+                            title="تم التواصل"
+                            value={loading ? "..." : managementStatistics.contacted}
+                            icon={HiOutlineUsers}
+                            gradient="from-purple-500 to-purple-700"
+                        />
+
+                        <StatCard
+                            title="مكتمل"
+                            value={loading ? "..." : managementStatistics.completed}
+                            icon={HiOutlineCheckCircle}
+                            gradient="from-emerald-500 to-emerald-700"
+                        />
+
+                        <StatCard
+                            title="الأرشيف"
+                            value={loading ? "..." : managementStatistics.archived}
+                            icon={HiOutlineArchive}
+                            gradient="from-slate-500 to-slate-700"
+                        />
+                    </div>
+                </section>
+
+                {/* View Tabs */}
+                <section className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
+                    <div className="flex flex-wrap gap-2">
+                        {VIEW_TABS.map((tab) => {
+                            const isActive = activeView === tab.value;
+
+                            const count = tab.value === "active"
+                                ? managementStatistics.new +
+                                managementStatistics.in_progress +
+                                managementStatistics.contacted
+                                : tab.value === "completed"
+                                    ? managementStatistics.completed
+                                    : tab.value === "archived"
+                                        ? managementStatistics.archived
+                                        : contacts.length;
+
+                            return (
+                                <button
+                                    key={tab.value}
+                                    type="button"
+                                    onClick={() => handleViewChange(tab.value)}
+                                    className={`inline-flex items-center gap-2 rounded-xl px-4 py-3 text-sm font-bold transition-all ${isActive
+                                        ? "bg-slate-900 text-white shadow-md"
+                                        : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+                                        }`}
+                                >
+                                    {tab.label}
+
+                                    <span className={`rounded-lg px-2 py-0.5 text-xs ${isActive
+                                        ? "bg-white/15 text-white"
+                                        : "bg-slate-200 text-slate-600"
+                                        }`}>
+                                        {loading ? "..." : count}
+                                    </span>
+                                </button>
+                            );
+                        })}
+                    </div>
+                </section>
+
+                {/* Filters */}
+                <ContactsFilters
+                    filters={filters}
+                    setFilters={setFilters}
+                    exhibitions={exhibitions}
+                />
+
+                {/* Results */}
+                <section className="overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm">
+                    <div className="flex flex-col gap-4 border-b border-slate-200 p-5 md:flex-row md:items-center md:justify-between md:p-6">
+                        <div>
+                            <h2 className="text-xl font-bold text-slate-900">
+                                {VIEW_TABS.find((tab) => tab.value === activeView)?.label}
+                            </h2>
+
+                            <p className="mt-1 text-sm text-slate-500">
+                                عرض وإدارة بيانات الاتصالات والحجوزات
+                            </p>
+
+                            <p className="mt-2 text-sm font-semibold text-slate-700">
+                                النتائج: {loading ? "..." : filteredContacts.length}
+                            </p>
+                        </div>
+
+                        <ContactsExport
+                            allContacts={viewContacts}
+                            filteredContacts={filteredContacts}
+                        />
+                    </div>
+
+                    <ContactsTable
+                        contacts={filteredContacts}
+                        loading={loading}
+                        error={error}
+                        onRetry={refreshContacts}
+                        onView={setSelectedContact}
+                        onStatusChange={updateContactStatus}
+                        onBulkStatusChange={updateMultipleContactsStatus}
+                        onDelete={deleteContact}
+                        onBulkDelete={deleteMultipleContacts}
+                    />
+                </section>
+            </div>
+
+            {/* Contact Details */}
+            <ContactDetails
+                contact={selectedContact}
+                onClose={() => setSelectedContact(null)}
+            />
+        </div>
+    );
+}

@@ -1,0 +1,867 @@
+================================
+1. PACKAGE.JSON
+================================
+{
+  "name": "dashbored",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "lint": "eslint .",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-sans-arabic": "^5.3.0",
+    "@hookform/resolvers": "^5.4.0",
+    "@tailwindcss/vite": "^4.3.1",
+    "axios": "^1.18.0",
+    "firebase": "^12.17.1",
+    "flowbite-react": "^0.12.17",
+    "quill": "^2.0.3",
+    "react": "^19.2.6",
+    "react-dom": "^19.2.6",
+    "react-dropzone": "^20.1.0",
+    "react-hook-form": "^7.79.0",
+    "react-icons": "^5.7.0",
+    "react-quill-new": "^3.8.3",
+    "react-router-dom": "^7.18.0",
+    "react-select": "^5.10.2",
+    "sonner": "^2.0.8",
+    "tailwind-merge": "^3.6.0",
+    "tailwindcss": "^4.3.1",
+    "xlsx": "^0.18.5",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/react": "^19.2.14",
+    "@types/react-dom": "^19.2.3",
+    "@vitejs/plugin-react": "^6.0.1",
+    "eslint": "^10.3.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.2",
+    "globals": "^17.6.0",
+    "vite": "^8.0.12"
+  }
+}
+
+================================
+2. SOURCE FILES TREE
+================================
+Folder PATH listing
+Volume serial number is 2A56-5861
+C:\USERS\WORKSTATION\DESKTOP\NEW FOLDER (2)\DASHBORED-EVENTMAKER\SRC
+¶   App.jsx
+¶   favicon.ico
+¶   index.css
+¶   Layout.jsx
+¶   main.jsx
+¶   
++---app
+¶       providers.jsx
+¶       router.jsx
+¶       
++---assets
+¶       hero.png
+¶       react.svg
+¶       vite.svg
+¶       
++---components
+¶   ¶   SideBar.jsx
+¶   ¶   
+¶   +---Abouts
+¶   ¶       AboutHero.jsx
+¶   ¶       AboutSEO.jsx
+¶   ¶       AboutStats.jsx
+¶   ¶       Content.jsx
+¶   ¶       partners.jsx
+¶   ¶       Team.jsx
+¶   ¶       WhyUs.jsx
+¶   ¶       
+¶   +---Admins
+¶   ¶       ManageAdmins.jsx
+¶   ¶       
+¶   +---Blog
+¶   ¶   ¶   AddPost.jsx
+¶   ¶   ¶   BlogCategories.jsx
+¶   ¶   ¶   BlogHero.jsx
+¶   ¶   ¶   BlogSEO.jsx
+¶   ¶   ¶   EditBlogPost.jsx
+¶   ¶   ¶   ManageBlogPosts.jsx
+¶   ¶   ¶   
+¶   ¶   +---componentsForm
+¶   ¶           helper.jsx
+¶   ¶           
+¶   +---common
+¶   ¶       pageCategories.jsx
+¶   ¶       PageContentSection.jsx
+¶   ¶       PageHeroSection.jsx
+¶   ¶       pageSeo.jsx
+¶   ¶       pageWhyUs.jsx
+¶   ¶       
+¶   +---Contacts
+¶   ¶       ContactDetails.jsx
+¶   ¶       ContactsExport.jsx
+¶   ¶       ContactsFilters.jsx
+¶   ¶       
+¶   +---Exhibitions
+¶   ¶   ¶   AddExhibition.jsx
+¶   ¶   ¶   EditExhibition.jsx
+¶   ¶   ¶   ExhibitionCategories.jsx
+¶   ¶   ¶   ExhibitionSectors.jsx
+¶   ¶   ¶   ExhibitionsHero.jsx
+¶   ¶   ¶   ExhibitionsSEO.jsx
+¶   ¶   ¶   ManageExhibitions.jsx
+¶   ¶   ¶   
+¶   ¶   +---componentsForm
+¶   ¶           AboutCardsSection.jsx
+¶   ¶           BasicInfoSection.jsx
+¶   ¶           Dates&CategoriesSection.jsx
+¶   ¶           DescriptionSection.jsx
+¶   ¶           helper.jsx
+¶   ¶           MediaSection.jsx
+¶   ¶           MetaSection.jsx
+¶   ¶           PartnersSection.jsx
+¶   ¶           SpeakersSection.jsx
+¶   ¶           StatsSection.jsx
+¶   ¶           
+¶   +---forms
+¶   ¶   ¶   ExhibitionForm.jsx
+¶   ¶   ¶   SectorsForm.jsx
+¶   ¶   ¶   
+¶   ¶   +---About
+¶   ¶   ¶       AboutStatsForm.jsx
+¶   ¶   ¶       PartnersForm.jsx
+¶   ¶   ¶       TeamForm.jsx
+¶   ¶   ¶       
+¶   ¶   +---Blog
+¶   ¶   ¶       addPostForm.jsx
+¶   ¶   ¶       
+¶   ¶   +---FormCommon
+¶   ¶   ¶       CategoriesForm.jsx
+¶   ¶   ¶       FormComponent.jsx
+¶   ¶   ¶       FormComponentContent.jsx
+¶   ¶   ¶       seoForm.jsx
+¶   ¶   ¶       WhyUsForm.jsx
+¶   ¶   ¶       
+¶   ¶   +---Home
+¶   ¶   ¶       mainHeroForm.jsx
+¶   ¶   ¶       
+¶   ¶   +---Services
+¶   ¶   ¶       ServiceForm.jsx
+¶   ¶   ¶       
+¶   ¶   +---Sessions
+¶   ¶           AddSessionForm.jsx
+¶   ¶           
+¶   +---Home
+¶   ¶       HomeSeo.jsx
+¶   ¶       MainHero.jsx
+¶   ¶       
+¶   +---modals
+¶   ¶       IconPicker.jsx
+¶   ¶       Procedures.jsx
+¶   ¶       SpeakerImageField.jsx
+¶   ¶       
+¶   +---Services
+¶   ¶   ¶   AddServices.jsx
+¶   ¶   ¶   EditServices.jsx
+¶   ¶   ¶   Itroduction.jsx
+¶   ¶   ¶   Lists.jsx
+¶   ¶   ¶   ServiceSEO.jsx
+¶   ¶   ¶   ServicesHero.jsx
+¶   ¶   ¶   ServicesWhyUs.jsx
+¶   ¶   ¶   
+¶   ¶   +---ServicesComponents
+¶   ¶   ¶       SectionOption.jsx
+¶   ¶   ¶       ServiceBasicInfo.jsx
+¶   ¶   ¶       ServiceCTA.jsx
+¶   ¶   ¶       ServiceDescription.jsx
+¶   ¶   ¶       ServiceFeatures.jsx
+¶   ¶   ¶       ServiceGallery.jsx
+¶   ¶   ¶       ServiceIntroduction.jsx
+¶   ¶   ¶       ServiceUsageFields.jsx
+¶   ¶   ¶       
+¶   ¶   +---ServicesUI
+¶   ¶           FieldError.jsx
+¶   ¶           formStyles.jsx
+¶   ¶           ImageUploader.jsx
+¶   ¶           OptionalSection.jsx
+¶   ¶           SectionHeader.jsx
+¶   ¶           
+¶   +---Sessions
+¶   ¶       AddSession.jsx
+¶   ¶       EditSession.jsx
+¶   ¶       
+¶   +---Settings
+¶   ¶       AccountSecurity.jsx
+¶   ¶       CompanyProfile.jsx
+¶   ¶       ContactSettings.jsx
+¶   ¶       HomepageSettings.jsx
+¶   ¶       SocialSettings.jsx
+¶   ¶       ThemeSettings.jsx
+¶   ¶       
+¶   +---tables
+¶   ¶       BlogTable.jsx
+¶   ¶       CategoriesTable.jsx
+¶   ¶       ContactsTable.jsx
+¶   ¶       ExhibitionsTable.jsx
+¶   ¶       SectorsTable.jsx
+¶   ¶       SessionsTable.jsx
+¶   ¶       
+¶   +---ui
+¶           SubmitOverlay.jsx
+¶           
++---context
+¶   ¶   AdminContext.jsx
+¶   ¶   
+¶   +---About
+¶   ¶       AboutContext.jsx
+¶   ¶       
+¶   +---Blog
+¶   ¶       allBlogContext.jsx
+¶   ¶       
+¶   +---Contacts
+¶   ¶       ContactsContext.jsx
+¶   ¶       
+¶   +---Exhibitions
+¶   ¶       allExhibitionsContext.jsx
+¶   ¶       
+¶   +---Services
+¶           ServicesContext.jsx
+¶           
++---Data
+¶   +---Delete
+¶   ¶       deleteDataCategories.jsx
+¶   ¶       DeleteExhibitions.jsx
+¶   ¶       
+¶   +---Get
+¶   ¶   ¶   getCategories.jsx
+¶   ¶   ¶   getExhibitionById.jsx
+¶   ¶   ¶   getExhibitions.jsx
+¶   ¶   ¶   getExhibitionSeries.jsx
+¶   ¶   ¶   getExhibitionsHero.jsx
+¶   ¶   ¶   getExhibitionsSEO.jsx
+¶   ¶   ¶   getSectors.jsx
+¶   ¶   ¶   
+¶   ¶   +---About
+¶   ¶   ¶       getAbout.jsx
+¶   ¶   ¶       getAboutContent.jsx
+¶   ¶   ¶       getAboutHero.jsx
+¶   ¶   ¶       getAboutSeo.jsx
+¶   ¶   ¶       getAboutStats.jsx
+¶   ¶   ¶       getPartners.jsx
+¶   ¶   ¶       getTeam.jsx
+¶   ¶   ¶       getWhyUs.jsx
+¶   ¶   ¶       
+¶   ¶   +---Blog
+¶   ¶   ¶       getAllBlog.jsx
+¶   ¶   ¶       getBlogCategories.jsx
+¶   ¶   ¶       getBlogHero.jsx
+¶   ¶   ¶       getBlogOldPosts.jsx
+¶   ¶   ¶       getBlogPosts.jsx
+¶   ¶   ¶       getBlogSeo.jsx
+¶   ¶   ¶       
+¶   ¶   +---Contacts
+¶   ¶   ¶       getContactSubmissions.jsx
+¶   ¶   ¶       getExhibitionRegistrations.jsx
+¶   ¶   ¶       
+¶   ¶   +---Home
+¶   ¶   ¶       getHomeHero.jsx
+¶   ¶   ¶       getHomeSeo.jsx
+¶   ¶   ¶       
+¶   ¶   +---Services
+¶   ¶   ¶       getAllServices.jsx
+¶   ¶   ¶       getServices.jsx
+¶   ¶   ¶       getServicesContent.jsx
+¶   ¶   ¶       getServicesHero.jsx
+¶   ¶   ¶       getServicesSeo.jsx
+¶   ¶   ¶       getWhyUsServices.jsx
+¶   ¶   ¶       
+¶   ¶   +---Sessions
+¶   ¶   ¶       getSessions.jsx
+¶   ¶   ¶       
+¶   ¶   +---Setting
+¶   ¶           getCompanyProfile.jsx
+¶   ¶           getContactSettings.jsx
+¶   ¶           getHomepageSettings.jsx
+¶   ¶           getSocialSettings.jsx
+¶   ¶           getThemeSettings.jsx
+¶   ¶           
+¶   +---Put
+¶   ¶   ¶   putCategories.jsx
+¶   ¶   ¶   putExhibition.jsx
+¶   ¶   ¶   putExhibitionSeries.jsx
+¶   ¶   ¶   putExhibitionsHero.jsx
+¶   ¶   ¶   putExhibitionsSEO.jsx
+¶   ¶   ¶   
+¶   ¶   +---About
+¶   ¶   ¶       putAboutConten.jsx
+¶   ¶   ¶       putAboutHero.jsx
+¶   ¶   ¶       putAboutSeo.jsx
+¶   ¶   ¶       putAboutStats.jsx
+¶   ¶   ¶       putPartners.jsx
+¶   ¶   ¶       putTeam.jsx
+¶   ¶   ¶       putWhyUs.jsx
+¶   ¶   ¶       
+¶   ¶   +---Blog
+¶   ¶   ¶       putBlogCategories.jsx
+¶   ¶   ¶       putBlogHero.jsx
+¶   ¶   ¶       putBlogPosts.jsx
+¶   ¶   ¶       putBlogSeo.jsx
+¶   ¶   ¶       
+¶   ¶   +---Home
+¶   ¶   ¶       putHomeHero.jsx
+¶   ¶   ¶       putHomeSeo.jsx
+¶   ¶   ¶       
+¶   ¶   +---Services
+¶   ¶   ¶       putServices.jsx
+¶   ¶   ¶       putServicesContent.jsx
+¶   ¶   ¶       putServicesHero.jsx
+¶   ¶   ¶       putServicesSeo.jsx
+¶   ¶   ¶       putWhyUsServices.jsx
+¶   ¶   ¶       
+¶   ¶   +---Sessions
+¶   ¶   ¶       putSessions.jsx
+¶   ¶   ¶       
+¶   ¶   +---Setting
+¶   ¶           putCompanyProfile.jsx
+¶   ¶           putContactSettings.jsx
+¶   ¶           putHomepageSettings.jsx
+¶   ¶           putSocialSettings.jsx
+¶   ¶           putThemeSettings.jsx
+¶   ¶           
+¶   +---update
+¶           updateExhibition.jsx
+¶           
++---firebase
+¶       firebase.tsx
+¶       
++---hooks
+¶       useCategories.jsx
+¶       useExhibitionSeries.jsx
+¶       useSectors.jsx
+¶       
++---layouts
+¶       AboutsLayout.jsx
+¶       BlogLayout.jsx
+¶       ExhibitionsLayout.jsx
+¶       HomeLayout.jsx
+¶       ServicesLayout.jsx
+¶       SessionsLayout.jsx
+¶       SettingsLayout.jsx
+¶       
++---pages
+¶   ¶   About.jsx
+¶   ¶   Blog.jsx
+¶   ¶   Contacts.jsx
+¶   ¶   Dashboard.jsx
+¶   ¶   Exhibitions.jsx
+¶   ¶   Home.jsx
+¶   ¶   Login.jsx
+¶   ¶   NotFound.jsx
+¶   ¶   PermissionRoute.jsx
+¶   ¶   ProtectedRoute.jsx
+¶   ¶   Services.jsx
+¶   ¶   Sessions.jsx
+¶   ¶   Settings.jsx
+¶   ¶   
+¶   +---PageSettings
+¶           General.jsx
+¶           GeneralTheme.jsx
+¶           Languages.jsx
+¶           ManageAccounts.jsx
+¶           SiteMode.jsx
+¶           SocialMedia.jsx
+¶           
++---schema
+¶   ¶   Categories.schema.jsx
+¶   ¶   exhibition.schema.jsx
+¶   ¶   hero.schema.jsx
+¶   ¶   Sectors.schema.jsx
+¶   ¶   
+¶   +---About
+¶   ¶       aboutStatsSchema.jsx
+¶   ¶       contentAbout.schema.jsx
+¶   ¶       partners.schema.jsx
+¶   ¶       team.schema.jsx
+¶   ¶       whyUs.schema.jsx
+¶   ¶       
+¶   +---Blog
+¶   ¶       Post.schema.jsx
+¶   ¶       
+¶   +---common
+¶   ¶       seo.schema.jsx
+¶   ¶       
+¶   +---Home
+¶   ¶       mainHero.schema.jsx
+¶   ¶       
+¶   +---Services
+¶   ¶       serviceSchema.jsx
+¶   ¶       
+¶   +---Sessions
+¶   ¶       SessionsSchema.jsx
+¶   ¶       
+¶   +---Setting
+¶           companyProfile.schema.jsx
+¶           contactSettings.schema.jsx
+¶           homepageSettings.schema.jsx
+¶           socialSettings.schema.jsx
+¶           themeSettings.schema.jsx
+¶           
++---Types
++---utils
+¶       CleanHtml.jsx
+¶       cloudinary.jsx
+¶       
++---validation
+        Categories.validation.jsx
+        exhibition.validation.jsx
+        Sectors.validation.jsx
+        
+
+================================
+3. APP ENTRY FILES
+================================
+ 
+===== src\main.jsx ===== 
+import { StrictMode } from 'react'
+import { createRoot } from 'react-dom/client'
+import './index.css'
+import App from './App.jsx'
+import { Toaster } from "sonner";
+import "@fontsource/ibm-plex-sans-arabic/300.css";
+import "@fontsource/ibm-plex-sans-arabic/400.css";
+import "@fontsource/ibm-plex-sans-arabic/500.css";
+import "@fontsource/ibm-plex-sans-arabic/600.css";
+import "@fontsource/ibm-plex-sans-arabic/700.css";
+import "react-quill-new/dist/quill.snow.css";
+import { AllExhibitionsProvider } from './context/Exhibitions/allExhibitionsContext.jsx';
+
+createRoot(document.getElementById('root')).render(
+  <StrictMode>
+    <AllExhibitionsProvider>
+      <App />
+      <Toaster />
+    </AllExhibitionsProvider>
+  </StrictMode>,
+)
+ 
+===== src\App.jsx ===== 
+
+import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+
+import Layout from './Layout'
+import PermissionRoute from './pages/PermissionRoute'
+import Settings from './pages/Settings'
+import NotFound from './pages/NotFound'
+import ProtectedRoute from './pages/ProtectedRoute'
+import Dashboard from './pages/Dashboard'
+import Login from './pages/Login'
+
+import Exhibitions from './pages/Exhibitions'
+import AddExhibition from './components/Exhibitions/AddExhibition'
+import ManageExhibitions from './components/Exhibitions/ManageExhibitions'
+import ExhibitionCategories from './components/Exhibitions/ExhibitionCategories'
+import ExhibitionSectors from './components/Exhibitions/ExhibitionSectors'
+import EditExhibition from './components/Exhibitions/EditExhibition'
+
+import About from './pages/About'
+import AboutsLayout from './layouts/AboutsLayout'
+import ExhibitionsLayout from './layouts/ExhibitionsLayout'
+import AboutHero from './components/Abouts/AboutHero'
+import Content from './components/Abouts/Content'
+import AboutStats from './components/Abouts/AboutStats'
+import WhyUs from './components/Abouts/WhyUs'
+import Team from './components/Abouts/Team'
+import Partners from './components/Abouts/partners'
+
+import ServicesLayout from './layouts/ServicesLayout'
+import Services from './pages/Services'
+import ServicesHero from './components/Services/ServicesHero'
+import Itroduction from './components/Services/Itroduction'
+import Lists from './components/Services/Lists'
+import AddServices from './components/Services/AddServices'
+import EditServices from './components/Services/EditServices'
+import ServicesWhyUs from './components/Services/ServicesWhyUs'
+import ServiceSEO from './components/Services/ServiceSEO'
+
+import AboutSEO from './components/Abouts/AboutSEO'
+import ExhibitionsSEO from './components/Exhibitions/ExhibitionsSEO'
+
+import BlogLayout from "./layouts/BlogLayout"
+import Blog from './pages/Blog'
+import BlogHero from './components/Blog/BlogHero'
+import BlogSEO from './components/Blog/BlogSEO'
+import BlogCategories from './components/Blog/BlogCategories'
+import AddPost from './components/Blog/AddPost'
+import EditBlogPost from './components/Blog/EditBlogPost'
+import ManageBlogPosts from './components/Blog/ManageBlogPosts'
+
+import SessionsLayout from './layouts/SessionsLayout'
+import Sessions from './pages/Sessions'
+import AddSession from './components/Sessions/AddSession'
+import EditSession from './components/Sessions/EditSession'
+
+import SettingsLayout from './layouts/SettingsLayout'
+import { AdminProvider } from './context/AdminContext'
+import ManageAdmins from './components/Admins/ManageAdmins'
+
+import ThemeSettings from "./components/Settings/ThemeSettings"
+import HomepageSettings from "./components/Settings/HomepageSettings"
+
+import Home from './pages/Home'
+import HomeLayout from './layouts/HomeLayout'
+import MainHero from './components/Home/MainHero'
+import HomeSeo from './components/Home/HomeSeo'
+import ExhibitionsHero from './components/Exhibitions/ExhibitionsHero'
+
+// Contacts
+import Contacts from './pages/Contacts'
+import { ContactsProvider } from './context/Contacts/ContactsContext'
+
+
+const route = createBrowserRouter([
+    {
+        path: '/adminPanel',
+        element: (
+            <ProtectedRoute>
+                <Layout />
+            </ProtectedRoute>
+        ),
+        children: [
+            { index: true, element: <Dashboard /> },
+
+            // Exhibitions
+            {
+                path: 'exhibitions',
+                element: (
+                    <PermissionRoute permission="exhibitions">
+                        <ExhibitionsLayout />
+                    </PermissionRoute>
+                ),
+                children: [
+                    { index: true, element: <Exhibitions /> },
+                    { path: 'add', element: <AddExhibition /> },
+                    { path: 'manage', element: <ManageExhibitions /> },
+                    { path: 'hero', element: <ExhibitionsHero /> },
+                    { path: 'categories', element: <ExhibitionCategories /> },
+                    { path: 'sectors', element: <ExhibitionSectors /> },
+                    { path: 'edit/:id', element: <EditExhibition /> },
+                    { path: 'seo', element: <ExhibitionsSEO /> },
+                ],
+            },
+
+            // About
+            {
+                path: "about",
+                element: (
+                    <PermissionRoute permission="about">
+                        <AboutsLayout />
+                    </PermissionRoute>
+                ),
+                children: [
+                    { index: true, element: <About /> },
+                    { path: 'hero', element: <AboutHero /> },
+                    { path: 'content', element: <Content /> },
+                    { path: 'stats', element: <AboutStats /> },
+                    { path: 'why-us', element: <WhyUs /> },
+                    { path: 'team', element: <Team /> },
+                    { path: 'partners', element: <Partners /> },
+                    { path: 'seo', element: <AboutSEO /> },
+                ],
+            },
+
+            // Services
+            {
+                path: "services",
+                element: (
+                    <PermissionRoute permission="services">
+                        <ServicesLayout />
+                    </PermissionRoute>
+                ),
+                children: [
+                    { index: true, element: <Services /> },
+                    { path: 'hero', element: <ServicesHero /> },
+                    { path: 'content', element: <Itroduction /> },
+                    { path: 'lists', element: <Lists /> },
+                    { path: 'add', element: <AddServices /> },
+                    { path: 'edit/:id', element: <EditServices /> },
+                    { path: 'why-us', element: <ServicesWhyUs /> },
+                    { path: 'seo', element: <ServiceSEO /> },
+                ],
+            },
+
+            // Blog
+            {
+                path: "blog",
+                element: (
+                    <PermissionRoute permission="blog">
+                        <BlogLayout />
+                    </PermissionRoute>
+                ),
+                children: [
+                    { index: true, element: <Blog /> },
+                    { path: 'hero', element: <BlogHero /> },
+                    { path: 'categories', element: <BlogCategories /> },
+                    { path: 'manage', element: <ManageBlogPosts /> },
+                    { path: 'add', element: <AddPost /> },
+                    { path: 'edit/:id', element: <EditBlogPost /> },
+                    { path: 'seo', element: <BlogSEO /> },
+                ],
+            },
+
+            // Sessions
+            {
+                path: "sessions",
+                element: (
+                    <PermissionRoute permission="sessions">
+                        <SessionsLayout />
+                    </PermissionRoute>
+                ),
+                children: [
+                    { index: true, element: <Sessions /> },
+                    { path: 'add', element: <AddSession /> },
+                    { path: 'edit/:id', element: <EditSession /> },
+                ],
+            },
+
+            // Settings
+            {
+                path: "setting",
+                element: (
+                    <PermissionRoute permission="setting">
+                        <SettingsLayout />
+                    </PermissionRoute>
+                ),
+                children: [
+                    { index: true, element: <Settings /> },
+                    { path: "theme", element: <ThemeSettings /> },
+                    { path: "homepage", element: <HomepageSettings /> },
+                ],
+            },
+
+            // Home
+            {
+                path: "home",
+                element: (
+                    <PermissionRoute permission="setting">
+                        <HomeLayout />
+                    </PermissionRoute>
+                ),
+                children: [
+                    { index: true, element: <Home /> },
+                    { path: "hero", element: <MainHero /> },
+                    { path: "seo", element: <HomeSeo /> },
+                ],
+            },
+
+            // Contacts
+            {
+                path: 'contacts',
+                element: (
+                    <PermissionRoute permission="contacts">
+                        <ContactsProvider>
+                            <Contacts />
+                        </ContactsProvider>
+                    </PermissionRoute>
+                ),
+            },
+
+            // Admins
+            {
+                path: 'admins',
+                element: (
+                    <PermissionRoute permission="admins">
+                        <ManageAdmins />
+                    </PermissionRoute>
+                ),
+            },
+        ],
+    },
+
+    { path: '/adminPanel/login', element: <Login /> },
+    { path: '/adminPanel/*', element: <NotFound /> },
+])
+
+export default function App() {
+    return (
+        <AdminProvider>
+            <RouterProvider router={route} />
+        </AdminProvider>
+    )
+}
+================================
+4. ROUTER FILES
+================================
+src\App.jsx:2:import { createBrowserRouter, RouterProvider } from 'react-router-dom'
+src\App.jsx:5:import PermissionRoute from './pages/PermissionRoute'
+src\App.jsx:8:import ProtectedRoute from './pages/ProtectedRoute'
+src\App.jsx:74:const route = createBrowserRouter([
+src\App.jsx:78:            <ProtectedRoute>
+src\App.jsx:80:            </ProtectedRoute>
+src\App.jsx:89:                    <PermissionRoute permission="exhibitions">
+src\App.jsx:91:                    </PermissionRoute>
+src\App.jsx:109:                    <PermissionRoute permission="about">
+src\App.jsx:111:                    </PermissionRoute>
+src\App.jsx:129:                    <PermissionRoute permission="services">
+src\App.jsx:131:                    </PermissionRoute>
+src\App.jsx:149:                    <PermissionRoute permission="blog">
+src\App.jsx:151:                    </PermissionRoute>
+src\App.jsx:168:                    <PermissionRoute permission="sessions">
+src\App.jsx:170:                    </PermissionRoute>
+src\App.jsx:183:                    <PermissionRoute permission="setting">
+src\App.jsx:185:                    </PermissionRoute>
+src\App.jsx:198:                    <PermissionRoute permission="setting">
+src\App.jsx:200:                    </PermissionRoute>
+src\App.jsx:213:                    <PermissionRoute permission="contacts">
+src\App.jsx:217:                    </PermissionRoute>
+src\App.jsx:225:                    <PermissionRoute permission="admins">
+src\App.jsx:227:                    </PermissionRoute>
+src\App.jsx:240:            <RouterProvider router={route} />
+src\components\Abouts\AboutStats.jsx:3:import { Link } from "react-router-dom";
+src\components\Abouts\partners.jsx:11:import { Link } from "react-router-dom";
+src\components\Abouts\Team.jsx:5:import { Link } from "react-router-dom";
+src\components\Blog\AddPost.jsx:1:import { Link, useNavigate } from "react-router-dom";
+src\components\Blog\EditBlogPost.jsx:2:import { Link, useNavigate, useParams } from "react-router-dom";
+src\components\Blog\EditBlogPost.jsx:18:       ROUTE
+src\components\Blog\ManageBlogPosts.jsx:14:import { Link } from "react-router-dom";
+src\components\common\pageCategories.jsx:3:import { Link } from "react-router-dom";
+src\components\common\PageContentSection.jsx:1:import { Link } from "react-router-dom";
+src\components\common\PageHeroSection.jsx:1:import { Link } from "react-router-dom";
+src\components\common\pageSeo.jsx:10:import { Link } from "react-router-dom";
+src\components\common\pageWhyUs.jsx:3:import { Link } from "react-router-dom";
+src\components\Exhibitions\AddExhibition.jsx:2:import { Link } from "react-router-dom";
+src\components\Exhibitions\EditExhibition.jsx:4:import { Link, useParams } from "react-router-dom";
+src\components\Exhibitions\ExhibitionSectors.jsx:4:import { Link } from "react-router-dom";
+src\components\Exhibitions\ManageExhibitions.jsx:5:import { Link, useNavigate } from "react-router-dom";
+src\components\forms\ExhibitionForm.jsx:5:import { useNavigate } from "react-router-dom";
+src\components\Services\AddServices.jsx:2:import { Link, useNavigate } from "react-router-dom";
+src\components\Services\EditServices.jsx:2:import { Link, useNavigate, useParams } from "react-router-dom";
+src\components\Services\Lists.jsx:13:import { Link } from "react-router-dom";
+src\components\Sessions\AddSession.jsx:2:import { useNavigate } from "react-router-dom";
+src\components\Sessions\EditSession.jsx:2:import { useNavigate, useParams } from "react-router-dom";
+src\components\Settings\HomepageSettings.jsx:9:import { Link } from "react-router-dom";
+src\components\Settings\ThemeSettings.jsx:5:import { Link } from "react-router-dom";
+src\components\SideBar.jsx:16:import { NavLink } from "react-router-dom";
+src\components\tables\SessionsTable.jsx:1:import { Link } from "react-router-dom";
+src\Layout.jsx:2:import { Outlet } from 'react-router-dom'
+src\layouts\AboutsLayout.jsx:1:import { Outlet } from "react-router-dom";
+src\layouts\BlogLayout.jsx:1:import { Outlet } from 'react-router-dom'
+src\layouts\ExhibitionsLayout.jsx:1:import { Outlet } from "react-router-dom";
+src\layouts\HomeLayout.jsx:1:import { Outlet } from "react-router-dom";
+src\layouts\ServicesLayout.jsx:1:import { Outlet } from "react-router-dom";
+src\layouts\SessionsLayout.jsx:1:import { Outlet } from 'react-router-dom'
+src\layouts\SettingsLayout.jsx:1:import { Outlet } from 'react-router-dom'
+src\pages\About.jsx:2:import { Link } from "react-router-dom";
+src\pages\Blog.jsx:11:import { Link, useNavigate } from "react-router-dom";
+src\pages\Exhibitions.jsx:10:import { Link, useNavigate } from "react-router-dom";
+src\pages\Home.jsx:2:import { Link } from "react-router-dom";
+src\pages\Login.jsx:6:import { useNavigate } from "react-router-dom";
+src\pages\PermissionRoute.jsx:2:import { useNavigate } from "react-router-dom";
+src\pages\PermissionRoute.jsx:5:export default function PermissionRoute({ permission, children }) {
+src\pages\ProtectedRoute.jsx:3:import { Navigate, useLocation, useNavigate } from "react-router-dom";
+src\pages\ProtectedRoute.jsx:48:export default function ProtectedRoute({ children }) {
+src\pages\ProtectedRoute.jsx:167:        <div className="protected-route-enter min-h-full">
+src\pages\Services.jsx:2:import { Link } from "react-router-dom";
+src\pages\Sessions.jsx:8:import { Link } from "react-router-dom";
+src\pages\Settings.jsx:18:import { Link } from "react-router-dom";
+
+================================
+5. DYNAMIC IMPORTS
+================================
+src\components\forms\Home\mainHeroForm.jsx:206:                const { uploadToCloudinary } = await import(
+
+================================
+6. CLOUDINARY IMPORTS
+================================
+src\components\forms\About\PartnersForm.jsx:18:import { uploadToCloudinary } from "../../../utils/cloudinary";
+src\components\forms\About\PartnersForm.jsx:99:                            await uploadToCloudinary(
+src\components\forms\About\PartnersForm.jsx:129:                            await uploadToCloudinary(
+src\components\forms\About\TeamForm.jsx:8:import { uploadToCloudinary } from "../../../utils/cloudinary";
+src\components\forms\About\TeamForm.jsx:70:                    const uploadedImage = await uploadToCloudinary(
+src\components\forms\Blog\addPostForm.jsx:5:import { uploadToCloudinary } from "../../../utils/cloudinary";
+src\components\forms\Blog\addPostForm.jsx:101:            const imageData = await uploadToCloudinary(file, "event-maker/blog/posts");
+src\components\forms\FormCommon\FormComponent.jsx:5:import { uploadToCloudinary } from "../../../utils/cloudinary";
+src\components\forms\FormCommon\FormComponent.jsx:46:                imageData = await uploadToCloudinary(image, uploadFolder);
+src\components\forms\FormCommon\FormComponentContent.jsx:5:import { uploadToCloudinary } from "../../../utils/cloudinary";
+src\components\forms\FormCommon\FormComponentContent.jsx:87:                mainImageData = await uploadToCloudinary(mainImage, uploadFolder);
+src\components\forms\FormCommon\FormComponentContent.jsx:97:                secondaryImage1Data = await uploadToCloudinary(secondaryImage1, uploadFolder);
+src\components\forms\FormCommon\FormComponentContent.jsx:107:                secondaryImage2Data = await uploadToCloudinary(secondaryImage2, uploadFolder);
+src\components\forms\Home\mainHeroForm.jsx:172:        // ŸÑÿß ŸäŸàÿ¨ÿØ ÿ≠ÿØ ŸÖÿÆÿµÿµ ŸÑŸÑÿ≠ÿ¨ŸÖ ŸáŸÜÿßÿõ Cloudinary Ÿàÿ•ÿπÿØÿßÿØÿßÿ™ ÿßŸÑÿ≠ÿ≥ÿßÿ®
+src\components\forms\Home\mainHeroForm.jsx:179:        // ŸÇŸäŸÖÿ© ŸÖÿ§ŸÇÿ™ÿ© ÿ≠ÿ™Ÿâ Ÿäÿ™ŸÖ ÿ±ŸÅÿπ ÿßŸÑÿµŸàÿ±ÿ© ŸàÿßŸÑÿ≠ÿµŸàŸÑ ÿπŸÑŸâ ÿ±ÿßÿ®ÿ∑ Cloudinary.
+src\components\forms\Home\mainHeroForm.jsx:206:                const { uploadToCloudinary } = await import(
+src\components\forms\Home\mainHeroForm.jsx:207:                    "../../../utils/cloudinary"
+src\components\forms\Home\mainHeroForm.jsx:210:                const uploadedImage = await uploadToCloudinary(
+src\components\forms\Home\mainHeroForm.jsx:218:                toast.error(error.message || "ÿ™ÿπÿ∞ÿ± ÿ±ŸÅÿπ ÿßŸÑÿµŸàÿ±ÿ© ÿ•ŸÑŸâ Cloudinary");
+src\components\forms\Services\ServiceForm.jsx:5:import { uploadToCloudinary } from "../../../utils/cloudinary";
+src\components\forms\Services\ServiceForm.jsx:303:                            await uploadToCloudinary(
+src\components\forms\Sessions\AddSessionForm.jsx:60:        const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+src\components\forms\Sessions\AddSessionForm.jsx:62:            import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || "agency_upload";
+src\components\forms\Sessions\AddSessionForm.jsx:65:            setUploadError("ÿ•ÿπÿØÿßÿØ Cloudinary ÿ∫Ÿäÿ± ŸÖŸÉÿ™ŸÖŸÑ.");
+src\components\forms\Sessions\AddSessionForm.jsx:83:                `https://api.cloudinary.com/v1_1/${cloudName}/image/upload`,
+src\components\Services\ServicesComponents\ServiceDescription.jsx:8:import { uploadToCloudinary } from "../../../utils/cloudinary";
+src\components\Services\ServicesComponents\ServiceDescription.jsx:53:       * Upload to Cloudinary
+src\components\Services\ServicesComponents\ServiceDescription.jsx:55:      const uploadedImage = await uploadToCloudinary(
+src\components\Services\ServicesComponents\ServiceDescription.jsx:61:       * Replace local preview with Cloudinary image
+src\components\Services\ServicesUI\ImageUploader.jsx:3:import { uploadToCloudinary } from "../../../utils/cloudinary"
+src\components\Services\ServicesUI\ImageUploader.jsx:29:                const uploadedImage = await uploadToCloudinary(file, folder);
+src\components\Settings\CompanyProfile.jsx:16:import { uploadToCloudinary } from "../../utils/cloudinary";
+src\components\Settings\CompanyProfile.jsx:94:            const uploadedFile = await uploadToCloudinary(
+src\components\Settings\CompanyProfile.jsx:103:                throw new Error("ŸÑŸÖ Ÿäÿ™ŸÖ ÿßÿ≥ÿ™ŸÑÿßŸÖ ÿ®ŸäÿßŸÜÿßÿ™ ÿßŸÑŸÖŸÑŸÅ ŸÖŸÜ Cloudinary.");
+src\components\Settings\CompanyProfile.jsx:153:                "ŸÖŸÑŸÅ Cloudinary ÿßŸÑÿ£ÿµŸÑŸä ŸÑŸÖ ŸäŸèÿ≠ÿ∞ŸÅ."
+src\Data\Put\putExhibition.jsx:8:import { uploadToCloudinary } from "../../utils/cloudinary";
+src\Data\Put\putExhibition.jsx:22:            return await uploadToCloudinary(file, folder);
+src\Data\Put\putExhibition.jsx:33:            mainImage = await uploadToCloudinary(
+src\Data\Put\putExhibition.jsx:45:            mainVideo = await uploadToCloudinary(
+src\Data\Put\putExhibition.jsx:57:            exhibitionLogo = await uploadToCloudinary(
+src\Data\Put\putExhibition.jsx:69:            portfolioPdf = await uploadToCloudinary(
+src\Data\Put\putExhibition.jsx:95:                    image = await uploadToCloudinary(
+src\Data\update\updateExhibition.jsx:8:import { uploadToCloudinary } from "../../utils/cloudinary";
+src\Data\update\updateExhibition.jsx:22:            return await uploadToCloudinary(file, folder);
+src\Data\update\updateExhibition.jsx:37:            mainImage = await uploadToCloudinary(
+src\Data\update\updateExhibition.jsx:49:            mainVideo = await uploadToCloudinary(
+src\Data\update\updateExhibition.jsx:61:            exhibitionLogo = await uploadToCloudinary(
+src\Data\update\updateExhibition.jsx:73:            portfolioPdf = await uploadToCloudinary(
+src\Data\update\updateExhibition.jsx:99:                    image = await uploadToCloudinary(
+src\schema\Services\serviceSchema.jsx:41:/* Cloudinary image */
+src\utils\cloudinary.jsx:2:const CLOUDINARY_CLOUD_NAME = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
+src\utils\cloudinary.jsx:3:const CLOUDINARY_UPLOAD_PRESET = import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET;
+src\utils\cloudinary.jsx:7:export async function uploadToCloudinary(file, folder = "event-maker") {
+src\utils\cloudinary.jsx:31:    const url = `https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${resourceType}/upload`;
+src\utils\cloudinary.jsx:35:    formData.append("upload_preset", CLOUDINARY_UPLOAD_PRESET);
+src\utils\cloudinary.jsx:49:        console.error("Cloudinary Error:", data);
+src\utils\cloudinary.jsx:51:            data.error?.message || "ŸÅÿ¥ŸÑ ÿ±ŸÅÿπ ÿßŸÑŸÖŸÑŸÅ ÿ•ŸÑŸâ Cloudinary."
+
+================================
+7. CONTEXT PROVIDERS
+================================
+src\context\About\AboutContext.jsx:1:import { createContext, useCallback, useContext, useEffect, useMemo, useState, } from "react";
+src\context\About\AboutContext.jsx:4:const AboutContext = createContext(null);
+src\context\About\AboutContext.jsx:112:        <AboutContext.Provider value={value}>
+src\context\About\AboutContext.jsx:114:        </AboutContext.Provider>
+src\context\AdminContext.jsx:3:    createContext,
+src\context\AdminContext.jsx:14:const AdminContext = createContext(null);
+src\context\AdminContext.jsx:133:        <AdminContext.Provider value={value}>
+src\context\AdminContext.jsx:135:        </AdminContext.Provider>
+src\context\Blog\allBlogContext.jsx:3:    createContext,
+src\context\Blog\allBlogContext.jsx:11:const AllBlogContext = createContext(null);
+src\context\Blog\allBlogContext.jsx:39:        <AllBlogContext.Provider
+src\context\Blog\allBlogContext.jsx:49:        </AllBlogContext.Provider>
+src\context\Contacts\ContactsContext.jsx:3:    createContext,
+src\context\Contacts\ContactsContext.jsx:29:const ContactsContext = createContext(null);
+src\context\Contacts\ContactsContext.jsx:488:        <ContactsContext.Provider value={value}>
+src\context\Contacts\ContactsContext.jsx:490:        </ContactsContext.Provider>
+src\context\Exhibitions\allExhibitionsContext.jsx:1:import { createContext, useContext, useEffect, useState } from "react";
+src\context\Exhibitions\allExhibitionsContext.jsx:4:const AllExhibitionsContext = createContext();
+src\context\Exhibitions\allExhibitionsContext.jsx:32:        <AllExhibitionsContext.Provider value={{ exhibitions, loading, error, fetchExhibitions, setExhibitions,}}>
+src\context\Exhibitions\allExhibitionsContext.jsx:34:        </AllExhibitionsContext.Provider>
+src\context\Services\ServicesContext.jsx:1:import { createContext, useCallback, useContext, useEffect, useMemo, useState, } from "react";
+src\context\Services\ServicesContext.jsx:4:const ServicesContext = createContext(null);
+src\context\Services\ServicesContext.jsx:95:        <ServicesContext.Provider value={value}>
+src\context\Services\ServicesContext.jsx:97:        </ServicesContext.Provider>
+
+================================
+REPORT FINISHED
+================================

@@ -1,0 +1,174 @@
+@import "tailwindcss";
+@import "flowbite-react/plugin/tailwindcss";
+@source "../.flowbite-react/class-list.json";
+
+body {
+    font-family: "IBM Plex Sans Arabic", sans-serif;
+    direction: rtl;
+    background-color: #f8fafc;
+}
+
+button{
+    cursor: pointer;
+}
+
+.description-ar .ql-editor {
+    direction: rtl ;
+    text-align: right;
+}
+
+.content {
+    @apply border border-slate-200 rounded-2xl bg-white py-6 md:py-8 px-6 shadow-sm;
+}
+
+.content h2 {
+    @apply text-2xl font-bold text-slate-900 leading-tight mb-2;
+}
+
+.content h3 {
+    @apply text-xl font-bold text-slate-800 mb-2;
+}
+
+.content p {
+    @apply text-[16px] leading-8 text-slate-600;
+}
+
+.content strong {
+    @apply font-bold text-slate-900;
+}
+
+.content ul {
+    @apply list-disc pr-6 space-y-2;
+}
+
+.content li,
+.content ol {
+    @apply text-[15px] leading-7 text-slate-600;
+}
+
+.content a {
+    @apply text-slate-700 underline font-medium;
+}
+
+.content blockquote {
+    @apply border-r-4 border-slate-300 pr-5 text-slate-500 italic;
+}
+
+.add-button {
+    width: 100%;
+    max-width: 220px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border: 1.5px dashed #3b82f6;
+    border-radius: 0.75rem;
+    background: #eff6ff;
+    color: #2563eb;
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.08);
+
+    transition:
+        background-color 0.2s ease,
+        border-color 0.2s ease,
+        color 0.2s ease,
+        transform 0.2s ease,
+        box-shadow 0.2s ease;
+}
+
+.add-button:active {
+    transform: scale(0.98);
+}
+
+.add-button:focus-visible {
+    outline: none;
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15);
+}
+
+.add-button svg {
+    transition: transform 0.2s ease;
+}
+
+.add-button:hover svg {
+    transform: rotate(90deg);
+}
+
+
+@keyframes permission-fade-in {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes permission-fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.985);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes permission-float {
+    0%,
+    100% {
+        transform: translate3d(0, 0, 0);
+    }
+    50% {
+        transform: translate3d(0, -12px, 0);
+    }
+}
+
+@keyframes permission-loading-bar {
+    from {
+        transform: translateX(200%);
+    }
+    to {
+        transform: translateX(-200%);
+    }
+}
+
+.animate-fade-in {
+    animation: permission-fade-in 0.45s ease-out both;
+}
+
+.animate-fade-up {
+    animation: permission-fade-up 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.animate-float {
+    animation: permission-float 7s ease-in-out infinite;
+}
+
+.animate-float-delayed {
+    animation: permission-float 9s ease-in-out 1s infinite;
+}
+
+.animate-loading-bar {
+    animation: permission-loading-bar 1.4s ease-in-out infinite alternate;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .animate-fade-in,
+    .animate-fade-up,
+    .animate-float,
+    .animate-float-delayed,
+    .animate-loading-bar {
+        animation: none !important;
+    }
+
+    .animate-ping,
+    .animate-pulse,
+    .animate-spin {
+        animation: none !important;
+    }
+}

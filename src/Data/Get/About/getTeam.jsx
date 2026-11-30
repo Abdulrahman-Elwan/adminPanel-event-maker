@@ -1,0 +1,14 @@
+// src/Data/Get/About/getTeam.jsx
+
+import { doc, getDoc } from "firebase/firestore";
+import { db } from "../../../firebase/firebase";
+
+export default async function getTeam() {
+    const aboutRef = doc(db, "site_content", "about");
+    const aboutSnap = await getDoc(aboutRef);
+    if (!aboutSnap.exists()) return null;
+
+    const data = aboutSnap.data();
+    return data?.team || null;
+
+}
