@@ -42,7 +42,10 @@ const secondaryApp =
 
 const secondaryAuth = getAuth(secondaryApp);
 
-const SUPER_ADMIN_UID = "LEZL50X9HGPB9MtmD1b9vrptQkD3";
+const SUPER_ADMIN_UIDS = new Set([
+    "LEZL50X9HGPB9MtmD1b9vrptQkD3",
+    "wzi6t0VRsCYh5fB1o10nhmfXd9C2",
+]);
 
 const SECTIONS = [
     {
@@ -169,7 +172,7 @@ export default function ManageAdmins() {
                         uid: item.id,
                         ...item.data(),
                     }))
-                    .filter(admin => admin.uid !== SUPER_ADMIN_UID)
+                    .filter(admin => !SUPER_ADMIN_UIDS.has(admin.uid))
             );
         } catch (err) {
             console.error("Failed to load admins:", err);
@@ -363,7 +366,7 @@ export default function ManageAdmins() {
     };
 
     const toggleActive = async admin => {
-        if (!admin?.uid || admin.uid === SUPER_ADMIN_UID) {
+        if (!admin?.uid || SUPER_ADMIN_UIDS.has(admin.uid)) {
             return;
         }
 

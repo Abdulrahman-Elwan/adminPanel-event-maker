@@ -13,7 +13,10 @@ import { onAuthStateChanged } from "firebase/auth";
 import { doc, getDoc } from "firebase/firestore";
 import { auth, db } from "../firebase/firebase";
 
-const SUPER_ADMIN_UID = "LEZL50X9HGPB9MtmD1b9vrptQkD3";
+const SUPER_ADMIN_UIDS = new Set([
+    "LEZL50X9HGPB9MtmD1b9vrptQkD3",
+    "wzi6t0VRsCYh5fB1o10nhmfXd9C2",
+]);
 
 const AdminContext = createContext(null);
 
@@ -72,7 +75,7 @@ export function AdminProvider({ children }) {
                 }
 
                 // المدير الرئيسي.
-                if (currentUser.uid === SUPER_ADMIN_UID) {
+                if (SUPER_ADMIN_UIDS.has(currentUser.uid)) {
                     setIsSuperAdmin(true);
 
                     setAdminData({
