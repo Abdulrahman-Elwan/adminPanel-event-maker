@@ -5,7 +5,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { uploadToCloudinary } from "../../../utils/cloudinary";
 import { toast } from "sonner";
 import ReactQuill from "react-quill-new";
-import CleanHtml from "../../../utils/cleanHtml";
+import CleanHtml from "../../../utils/CleanHtml";
 
 const quillModules = {
     toolbar: [

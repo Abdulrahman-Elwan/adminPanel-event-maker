@@ -6,7 +6,7 @@ import {
 
 import { db } from "../../firebase/firebase";
 import { uploadToCloudinary } from "../../utils/cloudinary";
-import CleanHtml from "../../utils/cleanHtml";
+import CleanHtml from "../../utils/CleanHtml";
 
 async function uploadMultipleFiles(files, folder) {
     if (!files || files.length === 0) {
